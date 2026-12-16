@@ -121,7 +121,8 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === "/api/chat") {
       // Memória de contexto: o app envia as últimas mensagens da conversa.
       const history = Array.isArray(body.messages) ? body.messages.slice(-20) : [];
-      const msgs = [{ role: "system", content: SYSTEM_CHAT }, ...history
+      const agora = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "full", timeStyle: "short" });
+      const msgs = [{ role: "system", content: SYSTEM_CHAT + ` Data e hora atuais (horário de Brasília): ${agora}. Use isso quando perguntarem dia ou hora.` }, ...history
         .filter((m) => m && (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
         .map((m) => ({ role: m.role, content: m.content.slice(0, 8000) }))];
       const reply = await callModel(CFG.modelChat, msgs, 1500);
