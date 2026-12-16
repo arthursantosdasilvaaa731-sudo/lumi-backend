@@ -16,9 +16,9 @@ if (fs.existsSync(".env")) {
 }
 
 const CFG = {
-  baseUrl: (process.env.AI_BASE_URL || "").replace(/\/$/, ""),
+  baseUrl: (process.env.AI_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/$/, ""),
   apiKey: process.env.AI_API_KEY || "",
-  modelChat: process.env.AI_MODEL_CHAT || "",
+  modelChat: process.env.AI_MODEL_CHAT || "openai/gpt-oss-120b",
   modelCode: process.env.AI_MODEL_CODE || process.env.AI_MODEL_CHAT || "",
   port: Number(process.env.PORT || 3000),
   ratePerMin: Number(process.env.RATE_LIMIT_PER_MIN || 20),
