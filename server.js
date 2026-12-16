@@ -19,7 +19,7 @@ const CFG = {
   baseUrl: (process.env.AI_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/$/, ""),
   apiKey: process.env.AI_API_KEY || "",
   modelChat: process.env.AI_MODEL_CHAT || "openai/gpt-oss-120b",
-  modelCode: process.env.AI_MODEL_CODE || process.env.AI_MODEL_CHAT || "",
+  modelCode: process.env.AI_MODEL_CODE || process.env.AI_MODEL_CHAT || "openai/gpt-oss-120b",
   port: Number(process.env.PORT || 3000),
   ratePerMin: Number(process.env.RATE_LIMIT_PER_MIN || 20),
 };
